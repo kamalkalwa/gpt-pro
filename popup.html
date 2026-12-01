@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.16/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tailwind-output.css" />
+</head>
+
+<body class="bg-gray-100 font-body dark-theme">
+
+  <div id="tab-buttons" class="flex mb-4">
+    <button id="tab1" class="tab-button active bg-blue-500 text-white px-4 py-2 rounded" data-target="tab1-content">Chat History</button>
+    <button id="tab3" class="tab-button bg-blue-500 text-white px-4 py-2 ml-2 rounded" data-target="tab3-content">Prompt Generator</button>
+    <button id="tab4" class="tab-button bg-blue-500 text-white px-4 py-2 ml-2 rounded" data-target="tab4-content">Settings</button>
+  </div>
+
+  <div id="tab1-content" class="tab-content-item active">
+    <div id="search-container-linear" class="mb-2">
+      <input type="text" id="search-input-linear" class="border-2 border-gray-200 rounded p-2 w-full" placeholder="Search chats..." />
+    </div>
+ 
+    <div id="chat-container-linear">
+      <div id="no-chats-message-linear" class="text-gray-500" >
+        No chats available to display.
+      </div>
+    </div>
+  </div>
+
+  <div id="tab3-content" class="tab-content-item">
+    <div class="prompt-generator-container">
+      <h2 class="text-2xl mb-4">Prompt Generator</h2>
+      <div class="prompt-generator-form mb-4">
+        <input type="text" id="title" class="border-2 border-gray-200 rounded p-2 w-full mb-2" placeholder="Title (required)" required />
+        <input type="text" id="description" class="border-2 border-gray-200 rounded p-2 w-full mb-2" placeholder="Description (required)" required />
+        <input type="text" id="role" class="border-2 border-gray-200 rounded p-2 w-full mb-2" placeholder="Assistant Role (optional)"  />
+        <div class="keywords-input-container mb-2">
+          <div class="keywords-input" id="keywords-container">
+          </div>
+          <input type="text" id="keyword-input" class="border-2 border-gray-200 rounded p-2 w-full" placeholder="Enter keywords" />
+        </div>
+        <div class="flex items-center">
+          <button id="generate-prompt" class="bg-blue-500 text-white px-4 py-2 rounded" >Generate Prompt</button>
+          <i id="info-icon" class="ml-2 cursor-pointer text-gray-500 material-icons">info</i>
+        </div>
+        </div>
+      <div class="current-prompt"></div>
+      <div class="search-container mb-4">
+        <input type="text" id="search" class="border-2 border-gray-200 rounded p-2 w-full" placeholder="Search prompts history" />
+      </div>
+      <div class="previous-prompts-container"></div>
+    </div>
+  </div>
+  <div id="tab4-content" class="tab-content-item">
+    <div class="api-key-settings mb-6">
+      <h2 class="text-2xl mb-4">API Key</h2>
+      <div class="flex items-center">
+        <input type="text" id="api-key-input" class="border-2 border-gray-200 rounded p-2 w-full mr-2" placeholder="Enter API key" />
+        <button id="add-api-key" class="bg-blue-500 text-white px-4 py-2 rounded mr-2">Add</button>
+        <button id="delete-api-key" class="bg-red-500 text-white px-4 py-2 rounded hidden">Delete</button>
+      </div>
+      <div id="api-key-display" class="text-lg font-semibold mt-4"></div>
+    </div>
+    <div id="settings" class="mb-6">
+      <h2 class="text-2xl mb-4">Use GPT-4 for Current Chat</h2>
+      <div class="flex items-center justify-between">
+        <div value="text-davinci-002-render-sha" class="text-lg font-semibold">GPT-3</div>
+        <label class="switch" id="switch">
+          <input id="gpt-switch-checkbox" type="checkbox" value="text-davinci-002-render-sha" class="form-checkbox h-6 w-6 rounded-full">
+          <span class="slider round bg-gray-300"></span>
+        </label>
+        <div value="text-davinci-004" class="text-lg font-semibold">GPT-4</div>
+      </div>
+    </div>  
+    <div id="dark-mode-settings">
+      <h2 class="text-2xl mb-4">Dark Mode</h2>
+      <div class="flex items-center justify-between">
+        <div class="text-lg font-semibold">Off</div>
+        <label class="switch" id="dark-mode-switch">
+          <input id="dark-mode-checkbox" type="checkbox" class="form-checkbox h-6 w-6 rounded-full" checked>
+          <span class="slider round bg-gray-300"></span>
+        </label>
+        <div class="text-lg font-semibold">On</div>
+      </div>
+    </div>
+  </div>
+  
+
+
+  
+
+<script src="popup.js"></script>
+</body>
